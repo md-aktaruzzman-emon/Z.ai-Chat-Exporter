@@ -8,8 +8,8 @@
   <img src="https://img.shields.io/badge/platform-Chrome%20%7C%20Edge%20%7C%20Brave-yellow?style=flat-square&logo=google-chrome" alt="Platform Chrome | Edge | Brave" />
   <img src="https://img.shields.io/badge/privacy-100%25%20client--side-green?style=flat-square" alt="100% Client-Side Privacy" />
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square" alt="License MIT" /></a>
-  <img src="https://img.shields.io/badge/build-passing-brightgreen?style=flat-square" alt="Build Passing" />
-  <img src="https://img.shields.io/badge/tests-82%20passed-brightgreen?style=flat-square" alt="Tests 82 Passed" />
+  <a href="https://github.com/md-aktaruzzman-emon/Z.ai-Chat-Exporter/actions/workflows/ci.yml"><img src="https://github.com/md-aktaruzzman-emon/Z.ai-Chat-Exporter/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
+  <img src="https://img.shields.io/badge/status-paused%20%28v2.1.0%29-slate?style=flat-square" alt="Status: Paused (v2.1.0)" />
 </p>
 
 <h3 align="center">
@@ -34,6 +34,8 @@
 </p>
 
 ---
+
+> **Project Status:** `v2.1.0` is feature-complete for its 9 local export formats and currently **paused** (maintenance-only; no active feature work scheduled).
 
 ## 📖 Overview
 
@@ -348,7 +350,7 @@ Z.ai-Chat-Exporter/
 - [x] Native OpenXML Word (`.docx`) with styled tables and outline headings.
 - [x] Bi-directional virtualized DOM collector with authenticated Z.ai API fallback.
 - [x] Transparent SVG glyph rasterization for Bengali and Indic complex scripts.
-- [x] Prettier and ESLint integration with 82 automated Vitest unit & regression tests.
+- [x] Prettier and ESLint integration with 94 automated Vitest unit & regression tests.
 - [x] Glassmorphism UI redesign with modern aesthetics and custom 3D metallic emblem iconography.
 - [x] Comprehensive security hardening (CWE-1236 CSV formula defense, safe URL scheme whitelist, deep inline run PII redaction).
 - [ ] Direct export to cloud storage providers (Google Drive, Dropbox, OneDrive) via user OAuth tokens.
