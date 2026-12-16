@@ -2,9 +2,20 @@ name: CI
 
 on:
   push:
-    branches: [ main ]
+    branches:
+      - main
+      - 'fix/**'
+      - 'ci/**'
   pull_request:
-    branches: [ main ]
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zai-ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build-and-test:
@@ -18,6 +29,18 @@ jobs:
         with:
           node-version: '20'
           cache: 'npm'
+
+      - name: Verify package and manifest version match
+        id: version
+        run: |
+          PKG_VERSION=$(node -p "require('./package.json').version")
+          MANIFEST_VERSION=$(node -p "require('./manifest.json').version")
+          if [ "$PKG_VERSION" != "$MANIFEST_VERSION" ]; then
+            echo "Version mismatch: package.json ($PKG_VERSION) != manifest.json ($MANIFEST_VERSION)"
+            exit 1
+          fi
+          echo "version=$PKG_VERSION" >> "$GITHUB_OUTPUT"
+          echo "Verified release version: v$PKG_VERSION"
 
       - name: Install dependencies
         run: npm ci
@@ -40,14 +63,22 @@ jobs:
       - name: Validate build artifacts
         run: |
           test -f dist/manifest.json || exit 1
-          echo "Build manifest exists."
+          DIST_VERSION=$(node -p "require('./dist/manifest.json').version")
+          if [ "$DIST_VERSION" != "${{ steps.version.outputs.version }}" ]; then
+            echo "Built manifest version ($DIST_VERSION) != expected (${{ steps.version.outputs.version }})"
+            exit 1
+          fi
+          echo "Build manifest verified at v$DIST_VERSION."
 
       - name: Package extension
         run: |
-          cd dist && zip -r ../dist.zip . && cd ..
+          ARCHIVE="zai-chat-exporter-v${{ steps.version.outputs.version }}.zip"
+          cd dist && zip -r "../${ARCHIVE}" . && cd ..
+          echo "archive=${ARCHIVE}" >> "$GITHUB_OUTPUT"
+        id: pkg
 
       - name: Upload dist artifact
         uses: actions/upload-artifact@v4
         with:
-          name: zai-chat-exporter-v2.0.0
-          path: dist.zip
+          name: zai-chat-exporter-v${{ steps.version.outputs.version }}
+          path: ${{ steps.pkg.outputs.archive }}
